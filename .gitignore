@@ -1,0 +1,26 @@
+# Xcode build products
+DerivedData/
+build/
+Build/
+
+# Xcode user-specific files
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+*.moved-aside
+*.hmap
+
+# macOS
+.DS_Store
+
+# Temporary files
+*.tmp
+*.log
+
+# Xcode project user data
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# LibRaw compiled build products
+/Extern/LibRaw-master/**/*.o
+/Extern/LibRaw-master/**/*.a

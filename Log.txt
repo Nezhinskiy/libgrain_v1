@@ -1,0 +1,23 @@
+Newest versions from top in this textfile
+
+
+
+///// 2023-12
+
+Implementation changes with std::vector in many classes.
+
+
+
+///// 2023-09-01 / Ticket #1 / GrMemFixedSizePool
+
+Problem Description:
+Memory alignment for elements was wrong, because of a 32 bit variable in front of each element.
+The variable is used for internal purposes of element management.
+
+Solution:
+The constant INDEX_MEM_SIZE is now defined to be 8 bytes instead of 4.
+
+Tool Used for Diagnosis:
+XCode Memory Management Diagnostics helped to find the problem.
+
+

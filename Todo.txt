@@ -1,0 +1,1711 @@
+GrTableView check, implement, test!
+GrTTFFile check, implement, test!
+GrKeyDataList check, implement, test!
+
+Check all uses of GrArray and change to std::vector
+Check all _memFunc
+GrQuadrilateral
+
+std::is_trivially_copyable
+
+/********************************************************************************
+ *
+ *  Bugs
+ *
+ ********************************************************************************/
+
+Modular Synth Allpass Filter knackst!
+- Frequenzen begrenzen?
+- Initialisierung falsch?
+
+
+/********************************************************************************
+ *
+ *  File Formats
+ *
+ ********************************************************************************/
+ 
+Modular Synth Binary Format
+
+
+
+/********************************************************************************
+ *
+ *  Features
+ *
+ ********************************************************************************/
+
+
+Modular Synth Module Input Connector
+- Anzeigen, wenn keine Standardparameter
+- Samplerate in Hz für Downsampling
+- Override
+
+Modular Synth Track
+- Automation Curves A, B, C ...
+
+Modular Synth Track
+- Mute/Unmute Parts
+
+Modular Synth Main Mixer
+- Four mixes (ABCD) with possibility to blend by input modulation.
+
+Modular Synth Filter
+- Multiply, factor, how many copies there should be in series
+
+Modular Synth Amp
+- Should work without the need for an Envelope as a kind of Gate
+- Max length when OSC is Sample
+
+Modular Synth ADSR
+– Separate Modulation Inputs for Delay, Attack, Hold, Decay, Sustain, Release
+- Autolength Factor
+
+Modular Synth Envelope
+- Auto length
+- Edit in Large Edit View
+
+
+Modular Synth LFO
+- Show Waveform
+
+Modular Synth Sampler
+- Implement
+
+Modular Synth Wavetable
+- Implement
+
+Modular Synth Grain
+- Implement
+
+Modular Synth Ensemble
+- Implement
+
+Modular Synth Blender
+- Length of each Part (default 4 x 1/4)
+
+Modular Synth Convolver
+- Start, End, Envelope, Bitdepth, Reverse, Speed, Delay
+- Four Outputs
+
+Modular Synth FFT Filter
+- Inverse
+
+Modular Synth Rendering Poly, Mono, Piano
+- 
+
+Music Score Segment
+- Pitch History, shows how many events there are for each pitch and how "detuned" they are
+
+Music Score Segment
+- Snap time/pitch separate or together
+
+
+
+
+* * * * *
+
+Main Mixer
+
+- Label = Unmute
+
+- Input (Connector) Parameter von Mixer Modul verarbeiten
+
+– Mixer, up to 4 mixing combinations with blending between them
+
+- Delay/predelay per channel
+
+- Master Volume
+
+- Master Mute/Solo
+
+- Track Mute
+- Track Solo
+- Track Effects Level
+- Elevation, Distance
+
+- Route to specific outputs, eg. speaker
+
+
+- Master Filter
+- Delay Time
+    
+- Rendering Master Mixer
+    Stereo, Mono ... Outputs
+    Extra Channels Outputs .. for effects or extra speakers
+
+* * * * *
+
+
+
+Incorporate JSON https://github.com/open-source-parsers/jsoncpp
+Incorporate SQLite https://www.sqlite.org/download.html
+
+Use this for Unit Tests? https://github.com/catchorg/Catch2
+
+GrAppObjectManager, still usefull?
+
+Gradient, ColorLUT
+
+GrModularSynth Input LevelCurve to transform the levels before applying them
+
+Use GrMessageList in some classes of the Framework. Usefull for debugging!
+
+EnsembleOscillator, Implement
+
+Formant Filter, Implement, Test
+
+GrSegment
+    Set current color and values for notes, Color to pont with
+
+GrSegment
+    Scale pitch data before rendering, for glissando and more!
+
+- Note Off Event/Trigger
+
+
+Lua
+    Integrate Scintilla Editor? For Lua Scripting etc.
+    https://www.scintilla.org/ScintillaDownload.html
+
+    https://github.com/ThePhD/sol2
+
+    https://luajit.org
+
+
+// TODO: Continue docomentation from here...
+
+
+
+MusicSegmentEditor
+- Veschieben in andere Layer
+– Note lock/unlock
+– Gradient bei verbundenen Noten
+
+– Kopieren, Anzahl, Time offset, Transpose
+– Time scale
+– Pitch scale
+– Randomize time
+– Randomize pitch
+
+– Lua script auf selektierte oder alle noten anwenden
+
+MusicSegment Parameter
+– Scale pitch
+– Snap to scale
+
+
+
+
+check all sprintf and replace with snprintf
+
+placement new (memory)Gr...() for all objects allocated in GrArray->addElement()
+
+
+UI Colors in external file
+
+GrComponent
+– add with GrParamSetupData as parameter
+– Documentation
+
+
+
+
+Synth modules
+– Connector design
+– Save and load modular synth connectors
+
+
+MusicNote, GrMusicSegemt
+- Menu: Spatial elevation
+
+MusicSegement
+– Parameter settings, Pitch, Transpose, Velocity, Delay, ABCD etc.
+– Per bar variations
+– Value Curves, ABCD, Level,
+
+Synth
+– Modifizierte Connectoren kennzeichnen
+– Env. Fix Tracking modes with a single parameter or two, like DX7?
+
+GrMusicSegement
+    Custom Grid Pitch
+
+Alias SynthModul, uses same parameter as linked modul but modified by script parameters
+
+TODO Env Speed information in Wire? Or in connector?
+TODO Filter after convolution does not render!
+TODO Switch Polarity in inputs!
+TODO Module input has curve for wave/value-folding
+TODO MusicSegment Pedal
+TODO lookup all "*)malloc(sizeof(" and check, if structures and objects must be initialized!!!
+
+DSS - Dynamic Stochastic Synthesis
+
+Recherche
+– Mathematik
+– – Fibonacci and Catalan Numbers
+– – Delaunay Triangulation
+– – https://www.cgal.org
+– – Clipper2 Polygon Clipping and Offsetting Library
+– – Shoelace formula
+
+https://thewolfsound.com/dsp/
+
+http://www.rossbencina.com/projects
+https://www.portaudio.com/
+http://www.rossbencina.com/code/oscpack
+
+GrTTFFile
+
+    Not finished, for experimentation only
+    True Type File support
+
+
+
+Music Score
+
+    Section
+        Insert
+        Delete
+        Edit
+        
+    Track
+        Add
+        Delete
+        Edit (Name, Color, Instrument...)
+        Mute Track
+        Solo Track
+        Order Tracks
+        
+    Segment
+        Alias Segment
+
+    Marker
+        Render from to
+
+
+
+Video
+    Encode movie to MPEG4
+    Docode sound from video
+
+Record Audio
+    https://github.com/pmatsinopoulos/ap_RecordingWithAudioQueues
+
+
+SlidingDFT
+    https://github.com/bronsonp/SlidingDFT
+    https://stackoverflow.com/questions/6663222/doing-fft-in-realtime
+
+
+Ideen
+    Figure OSC
+        Es werden Formen platziert und drumherum wird die Wellenform automatisch "angepasst"
+        Die Formen können animiert werden
+
+
+
+
+Check these
+
+	GrSynthModule::resetInputReaders
+	
+	ScoreRenderer
+		setSampleRate
+		setDestinationBuffer
+		render(from, to)
+  
+
+
+Release Event for notes with a complete Sound for itself
+
+
+
+*****************************
+
+Techniques
+
+	Impulse Response Measurement
+	Ensemble Oscillator (FFT long)
+
+
+
+
+
+
+
+Spatial Audio Links
+	http://spatialaudio.net/ssr/
+	https://forum.ircam.fr/collections/detail/Spatialisation/
+
+
+Generelles Modul Design
+	- Modulators
+		- Im Editor werden die Parameter der Modulatoren automatisch angezeigt
+			- Scale, Offset, Dynamic, Bit Depth, Sample Step
+
+
+Linked Module
+	Same parameter as module, but with relativ settings
+
+
+FFTFilter
+	- Level Lookup Curve
+	- Exponent (animierbar)
+	- Linked module .... invert and other modifications
+	- Phase Curve
+
+Filter
+	- Recursion Depth
+	
+
+DC-Blocker
+	https://www.dsprelated.com/freebooks/filters/DC_Blocker.html
+
+Music
+	Timing im Score als Kurve
+	
+Probability
+	For each layer in a part, per loop repeat
+	
+Fix Note Position, Pitch
+Move and Copy Notes
+Apply Script to existing Notes
+Show "Problems" in Patch, i.e. when envelope is missing for an amplifier module, etc.
+
+*****************
+
+Take full advantage of C++11 features such as smart pointers, std::atomic's, and std::mutex's.
+
+Other Frameworks and Tools ...
+	Cairo Graphics Library
+	Cinder
+	Open Framework
+    Vvvv, https://vvvv.org
+    NodeBox, https://www.nodebox.net
+    OPENRNDR, https://openrndr.org
+	CSound
+	Open CV
+	Audiokit Pro
+	ELK
+		full support for plugins written in JUCE, LV2, Csound, Faust, HISE and Max/MSP gen~
+	SoX
+		http://sox.sourceforge.net/Docs/Features
+
+	Overtone
+		http://overtone.github.io
+	
+	SuperCollider
+		https://supercollider.github.io
+	
+	HighC
+		https://highc.org
+	
+	IANNIX
+		https://www.iannix.org/en/
+
+	OpenAI
+		https://openai.com
+
+
+*********** Mathematics
+
+	
+	3Blue1Brown
+		https://www.youtube.com/channel/UCYO_jab_esuFRV4b17AJtAw
+		
+	https://brilliant.org
+ 
+    MATLAB, https://de.mathworks.com/products/matlab.html
+	
+
+
+*********** DSP
+
+	The Scientist and Engineer's Guide to Digital Signal Processing
+		https://www.dspguide.com
+
+	https://www.dsprelated.com/code.php
+
+
+************* Libraries/Toolkits
+
+	libcurl - FTP, HTTP etc.
+
+	CoreAudio, AudioUnits (Apple)
+		https://www.marcusficner.de
+
+	Windows Wasapi
+	
+	Juce
+	PortAudio
+	The Amazing Audio Engine - http://theamazingaudioengine.com
+	OpenAL
+	ChucK
+	CSound (prepiano)
+	Common Music
+	SuperCollider
+	Pd - Pure Data www.puredata.info
+	The Synthesis ToolKit (STK): C++ classes for music and audio programming
+	RtAudio: A set of C++ classes for realtime audio programming
+	RtMidi: C++ classes for realtime MIDI programming
+	RtFFT: A realtime spectrum analyzer
+	The Wind Instrument Acoustic Toolkit (WIAT)
+	fftw: http://www.fftw.org
+	Praat
+
+	Marsyas	marsyas.info
+	Overtone http://overtone.github.io
+	SuperCollider
+	OpenMusic
+
+
+	libsf2 - SoundFont2
+
+http://www.mega-nerd.com
+	Faster Floating Point to Integer Conversions
+	Audio Digital Signal Processing on Linux
+	Sample Rate Conversionb
+	Libsndfile
+	Xmms_sndfile
+	Sndfile-tools
+	
+
+
+************ Inspiration
+
+http://docs.audulus.com/nodes/#random
+https://www.dsprelated.com/freebooks/filters
+https://github.com/surge-synthesizer/surge
+https://www.earlevel.com/main/2012/12/15/a-one-pole-filter/
+
+
+
+*************
+
+
+Percy Grainger "Free Music"
+
+
+UDP für Datenübertragung, Controller etc.
+
+Impulse Reverb Software
+
+Linkwitz Riley Crossover Filter
+
+Hilbert Network Phase Shift
+
+Negative Harmony ... https://www.michaelfluegel.de/negative-harmony.html
+
+
+************* Modular Synth
+
+
+Module Ideas
+	Note Length to Control Value
+
+
+Show Missing Modules
+	ie. Amp without Envelope, Osc without Amp etc.
+
+
+Preset Manager im Modular Synth
+	Alle Presets werden im Patch mit gespeichert
+
+
+Module Bypass
+
+– Links between modules with scripted parameter dependencies
+
+
+- OSC
+	Sample Rate
+
+- ADSR
+	FadeIn, FadeOut
+	Attack Curvature (linear, exponential,  ...)
+	Decay Curvature (linear, exponential,  ...)
+
+- Envelope
+	Length by Velocity
+	Length by parameter A, B, C, D, Velocity
+	Separate Inputs for D A D R time modulation
+	Zeit an Notenlänge angepasst
+	Attack in Abhängigkeit der Notenlänge (Min, Max)
+	Gesamte Hüllkurvenlänge entsprechend der Notenlänge (Mon, Max)
+	Start on Note OFF
+	Envelope length in relation to note length
+	Start on Release
+		Sound Plays at Release Point
+	Loop Mode
+
+
+- Score
+	Taktarten
+	Tempo
+	Alias Segments
+	Segment Parameter A, B, C, D
+		
+	Segment Transpose, Transform, Dynamics (Velocity, Parameters A, B, C, D ...)
+
+
+	
+
+- Random
+	Pitched Random, Skala, welche Töne wie oft, wie viele Oktaven etc.
+	Verstimmung
+	Distribution Exp, Log ...
+	
+- Blend
+	Curve between two states
+	One in only mode
+	Random swap mode
+	
+- Center Signal
+	Zentriert ein Signal um einen Wert, default 0
+	Fenstergröße in Milliskunden, in der reagiert wird
+	
+- Compressor/Limiter
+	Klassicher Kompressor/Limiter
+
+- Peak Filter
+	Bei bestimmten Peaks (Frequenzabhängig) wird die Lautstärke reduziert
+	Fenstergröße in Milliskunden, in der reagiert wird
+
+
+- Link Envelope
+	Linked envelopes modyfies existing envelopes
+	
+- Chorus
+	Modulation with global timing
+
+
+	
+- Rendering
+	Portamento in Mono Mode
+	
+
+- Blend two or more envelopes
+	By Faktor, ie. Random, LFO etc.
+
+- Chance
+	Outputs 0 or 1 by chance, parameter: threshold 0 - 1
+
+- Relative Oscillator
+	Same as OSC, but it modifies the parameters of reference OSC
+
+- LFO
+	Speed in relation to tempo, synced
+	One constant value at trigger time
+	Waveforms
+		Größere Auswahl
+		Wellenform Zeichnen
+	Phase
+	Phase Random
+		
+- Value Lookup
+	2 - n values
+
+- Fractal Oscillator
+	Start End
+
+- Phase Distortion (PD)
+
+- Verteiler Node mit verschiedenen Eingängen
+	Z.B. um schnell viele Verbindungen mit anderen Quellen zu verknüpfen
+
+- Envelope Follower
+- Waveshaper
+- Compressor/Limiter
+- Distortion
+- Echo
+- Control Mixer (ENV/OSC/LFO/RANDOM ...)
+- Pitch Splitter
+	Verteilt Pitches auf verschiedene Ausgänge
+
+- Sample Repeater
+	Mit Ausgang für Sync/Trigger
+	Nimmt ein oder mehrere Samples und wiederholt diese abhängig von Pitch oder anderen Faktoren
+	Fade in/Fade Out
+
+- Script Signal Generator
+	Script
+
+- Value Generator
+	N Values, N Probability
+		Beispiel: 0 50%, 12 30%, 7 1ß%
+
+- Convolver
+	Reverse
+	Time Scale
+	Dynamic morphing zwischen verschiedenen Impulse Responsees
+	Envelope
+
+- Ocsillator
+	Wavefolding
+	PADsynth algorithm:
+		http://zynaddsubfx.sourceforge.net/doc/PADsynth/PADsynth.htm#cpp_implementation
+
+- Random Pitch Module
+	Chance
+	Scale
+	Octaves
+
+- Pitch Gate
+	Signale in Abhängigkeit von Pitch "durch lassen"
+
+- Filter
+	Resonance Pitch-abhängig
+	Multiple instance in Row
+	
+	
+Matrix Mixer
+	8 x 4
+
+
+- OSC
+	"Round Robin" effect for Synths, Oscillators, Filter, Amps and other modules
+
+
+
+- All Modules
+	Multiple Outputs?
+		For specific modules?
+	
+
+- Aliases
+	Copies from module with some changes, edited by script?
+
+
+************ Module Ideas
+
+- Signal Splitter
+	Splits signal by pitch
+
+
+************* Effects
+
+Phaser
+Flanger
+Chorus
+Ensemble
+Overdrive
+Distortion
+Saturation
+Wah Wah
+Compressor
+Limiter
+
+
+Electro-Harmonix Lester G Deluxe Rotary Speaker
+Heterodyne Pitch Shifting DSP?
+
+
+Wire
+	Formuala:
+		Signal = 1 - Signal
+		Signal = -Signal
+		Signal = Signal * a
+		Signal = Signal * a + b
+		Signal = std::pow(signal, a)
+		...
+
+
+
+Verbindung zu anderem Modul
+	Via ID
+	Einzugeben über UI
+
+
+
+Module Synth UI
+	Alt Klick selektiert alle Nodes "über"
+
+
+Modular Synth
+	Global Control, each Parameter can, "under the hood", have a formula for involving the global Parameters
+	A Parameter is defined by having a name an a value
+	The Parameter can be modulated by all control modules
+	In the interface each parameter has ist own module representation
+
+
+
+MusicSegment
+
+	Link to another segment (use the notes from the linked segment)
+
+	Random Pitch distribution amount, min, max, scale, detune per note etc.
+
+	Layer Occurence per loop
+	Loop choose layer
+
+	Mucical pitch scale, Allowed notes table
+	Delay (in milliseconds)
+
+	Parameter Curves, volume, pitch, a, b, c, d
+
+
+Segment Script
+	Choose start point
+
+
+Filters and Effects:
+	https://github.com/ddiakopoulos/MoogLadders
+	http://www.willpirkle.com/app-notes/#AN5
+	http://www.csounds.com/udo/
+
+Expression symbols in Segment and Arrangement
+	Volume
+	Pitch
+	Detune
+	Complexity
+
+	Synthese Parameter
+	Noten Parameter
+
+
+
+Check function:
+	Grain::window(...)
+
+
+Music Segment
+	Delay, optional modulated
+	Pitch, optional modulated
+	Spatial position
+
+
+
+Error in GrSignalView
+	Wenn zweiter Bereich erstellt wird
+
+RMS Volume (root mean squared)
+
+
+Segment
+	Guidelines with pitch or freq
+
+Segment
+	Automation
+		Level
+		Velocity
+		Spatial Position
+		Variables A, B, C, ... Z
+		Retiming
+
+Segment
+	Snap time
+	Snap pitch
+
+
+
+Music Events
+	Anzeige
+	Editierung
+
+Error
+	Audio Output Device
+
+Modular Synth
+	Align vertical
+	Align horizontal
+
+Module
+	Dynamic Mixer ... Source (Velocity, Position, A, B ...), positiv negativ, curve
+
+	Velocity Splitter
+	Pitch Splitter
+
+
+GrainSynthOSC
+	Read Waveform data for custom waveforms
+	Save Waveform data for custom waveforms
+
+GrainSynthAdditiveOSC
+
+
+
+GrainSegment
+	Layer on/off, select
+	Execute last script
+
+Chorus optimieren
+
+Doppler Effect
+
+
+
+Sample Map, clear when changing OSC
+
+Sampler
+	Delay for all samples
+	Delay for individual samples
+
+
+
+Display User Preferences
+
+ModularSynth
+	Global Parameters
+		Vibrato
+		Effects
+		...
+
+
+	OSC Curve Lookup Table
+
+	OSC Waveform modulation (Stretched Curves)
+
+	Score/Segment
+		Time Randomization
+
+	Instrument
+		Sound Tags (analog, acuostic, effect, plucked, blowed, synthetic, electronic)
+
+	_updateBaseEditorView erforderlich?
+
+
+--------------------------------------------------------------------------------
+
+Idee
+
+	Glissando
+
+	Effekt je nach "Verstimmung"/Pitch
+		z.B. Beispiel für "Schnarren" etc. bei nicht exakter Griffweise"
+
+	Pitch Rundung, für Glissandos
+
+	Daubechies wavelets
+
+	Linkwitz-Riley filters
+ 
+    Stilson Ladder Filter (Moog)
+
+	Goertzel algorithm?
+ 
+    Pisano period
+
+
+
+--------------------------------------------------------------------------------
+
+Formants, Vowels
+
+	https://de.wikipedia.org/wiki/Liste_der_IPA-Zeichen
+	http://www.fon.hum.uva.nl/praat/
+	http://www.fon.hum.uva.nl/praat/manual/Phonetic_symbols__vowels.html
+
+--------------------------------------------------------------------------------
+
+
+FTP
+
+Vocoder
+
+Phase Vocoder (Time Stretching, Pitch Shift)
+	http://blogs.zynaptiq.com/bernsee/repo/smbPitchShift.cpp
+
+
+--------------------------------------------------------------------------------
+
+
+Ableton Link
+
+
+--------------------------------------------------------------------------------
+
+Some useful links:
+
+		http://mda.smartelectronix.com/effects.htm
+
+		http://ajaxsoundstudio.com/cookdspdoc/index.html
+
+		http://martin-finke.de/blog/tags/making_audio_plugins.html
+		
+		Vamp Plugin, vamp-plugins.org
+
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+
+	ivSynthMixer
+		mixBuffer(...)
+
+--------------------------------------------------------------------------------
+
+	Hermite Interpolation
+
+--------------------------------------------------------------------------------
+
+	Haas Effect (panning, delay 1 - 35 ms)
+
+--------------------------------------------------------------------------------
+
+	Slicing DFT
+
+--------------------------------------------------------------------------------
+
+	UNDO
+
+--------------------------------------------------------------------------------
+
+	COPY/PASTE clipboard
+
+--------------------------------------------------------------------------------
+
+	aleatorische Musik, aleatorische Modulation
+
+--------------------------------------------------------------------------------
+
+	Monophonic mode with glide and legato
+
+--------------------------------------------------------------------------------
+
+	AudioSampler
+		Articulation?
+
+--------------------------------------------------------------------------------
+
+	UI inspiration
+		https://design.google.com
+		Google Material
+
+--------------------------------------------------------------------------------
+
+	Signal
+		RMS (Root Mean Square)
+		sqrt((v1 + v2 + v3 + v4 .... + vn) / n)
+
+
+--------------------------------------------------------------------------------
+
+GrainLevelCurveComputer
+GrainAudioEnvelopeFollower
+
+--------------------------------------------------------------------------------
+
+
+
+Grain::memSize32(...)
+
+
+SynthModule copy/paste
+
+
+
+BUGS
+	Filter Error when changing 12 bit LP, HP, BP, BS to fast!
+
+
+
+-------------------------
+
+Vocal
+	Vowels
+	Vocal Folds (Stimmbänder)
+	Larynx
+	Glottar (airflow)
+	Formants
+
+
+-------------------------
+
+Antialiased Oscillators
+	http://www.yofiel.com/software/cycling-74-patches/antialiased-oscillators
+
+
+Expression Curve 1 (After Touch ...)
+Expression Curve 2
+Staccato
+Filter
+A
+B
+C
+D
+
+
+Filter
+
+	Random
+	Velocity Curve
+
+Bark-scale-Filter-Bank	(Vocoder?)
+Mel-Filter-Bank
+
+
+
+
+Modular Synth
+	Velocity Curve Linear, Exp 1, Exp 2, Log 1, Log 2, A, B, C, D
+
+
+
+
+
+
+
+std::vector replace with GrArray???
+
+
+BEST PRACTICE:
+
+	Launch quickly
+
+
+*****************************************************************************************************************
+
+Missing:
+
+	XML
+	Demosaic
+	Histogram
+
+	UI
+		Tabs
+		ButtonGroup
+		TableView
+		ListView
+
+		HistogramView
+		VectorscopeView
+		WaveformScope
+
+
+
+*****************************************************************************************************************
+
+
+Most important:
+
+*****************************************************************************************************************
+
+RAW Bayer QuickTime	- Preview Image, MetaData
+CinemaDNG QuickTime - 
+
+*****************************************************************************************************************
+
+
+GrainTableView
+GrainTreeView
+
+
+throw -> Grain::throw(...)
+
+
+App Specific Document Icons
+	Gradient
+
+
+GrainAIFFFile
+	Kann raus
+
+GrSignalView
+	Spectral View (FFT, high freq top, low freq bottom, power by color ramp)
+
+
+GrainApp
+	Konfiguration via File
+		Version
+		DefaultUIFont
+		SmallUIFont
+		BigFont
+
+
+GrainPluck
+
+GrainImageView
+
+
+GrainColorPaletteControl
+GrainColorPalette
+
+
+
+NSOperation
+GrandCentralDispatch
+	dispatch_queu
+
+
+
+UI
+
+	Accent Color
+	Sheme Colors
+
+
+	TreeView
+		can be used for page selections, file hierarchies ...
+		witch labels and/or icons
+
+	PlayBar
+		Play, Pause, Next, Previous, Sound Volume, Full Screen, Time Info
+
+	CheckBox
+		Multiple selections
+
+Audio
+	Read a part of an audio file
+
+snprintf instead of sprintf
+	avoid buffer overruns
+
+GrainTextField
+	Cut/Copy/Paste
+
+
+GrainPartials
+	GrainMem verwenden und release/retain!
+
+GrSignalView
+	Markers with names
+
+	Loop Modus
+		Zeigt die Wiederholungen links und rechts von der Region an, andere Farbe
+
+
+GrSignal
+	r64_t support
+ 
+GrADSR
+    process without buffer, get sample by samlpe
+
+
+GrainBezierValueCurveView
+	Free mode
+	Filter mode
+	Env mode
+	Pitch env mode
+
+	Transform Tool
+		Wenn mehrere Punkte selektiert sind wird eine Transorm-Kreutz angezeigt (transparent).
+		Hiermit können txy, tx, ty, sxy, sx und sy ausgeführt werden (rotate?)
+
+
+GrainPartialsView
+	Platz oben für Text (aktive partial index) und markierung der octaven, quinten, terzen ...
+
+
+
+Alert
+
+TreeView
+
+AccordionView
+
+
+
+Icons
+	Speaker 4 stufen, aus, 1, 2, 3
+	Schloss auf/zu
+	Pfeil left, right, up, down
+	Start, Stop, >>, <<, Record
+	
+
+GrAudioPlayer
+	Support 8, 16, 32 bit
+	Support 4 channel sound
+
+
+
+
+
+Color Libraries
+	Pantone, HKS ...
+
+
+GrainColorWell
+	Drag & drop
+
+
+bezierPath Icon
+
+GrainSeparator
+	initForUI
+
+GrainHistogram
+GrainHSVCurve
+GrainRGBLUT1
+
+GrainImageDeveloper
+GrainLosslessJPEG
+
+Movie Classes (from GrainLib)
+
+
+
+GrainImageGalleryView
+	wie einige Websites
+
+GrainGalleryView
+	... mit Grafik
+
+
+
+GrainVectorScopeView
+
+
+GrainView
+	Scrollen wenn Selektionsrechteck das View verlässt
+
+
+
+UI
+	Sämtliche Views checken auf:
+		Darstellung bei !enabled
+
+	Icon
+	Color Well
+	Color Palette
+	PositionControl, 2D Vektor/XY, Farbliche Kennzeichnung ähnlich Color Wheel oder anders
+
+	GrainGradientControl
+		Master Control -> hue, sat, value
+		Textfield for position
+		Snap Positions
+		Check for same positions?
+		Table input mode
+
+		setCoefficient
+
+
+
+	GrainColorShemeControl
+
+	GrainMenu??? Eigenes Menü System, ähnlich wie
+	GrainPopup??? Eigenes Popup System
+
+
+***********************************************************
+
+Audio
+
+	dB = 20 * std::log10(maxamp);
+
+
+***********************************************************
+
+
+[NSBezierPath bezierPath] vs. [NSBezierPath alloc]
+retain, release
+
+
+GrainBezierValueCurveView selectALL ctrl + A
+	fitToView all/selected, so, dass die gesamte Kurve sichtbar wird, nicht nur die Kontrollpunkte
+
+
+Bezier Draw "Normals"
+
+Stereo Sound like Haaze 2 plugin from KLEVGR
+
+UI
+
+	Lock Control (Mausklick rechts)
+	Fader, Slider, LevelCurve, ColorWheel ...
+	Kennzeichnen mit Schloss Symbol
+
+GrainButton
+	Image
+	"Weiter" Button
+	"Vorher" Button
+
+
+GrainImageButton
+	eckig
+	circle
+
+
+GrainCheckBoxCell
+GrainCheckBox
+
+GrainRadioButton
+
+
+GrainButtonGroup
+	Tab mode
+	More ... (wenn nicht genügend Platz vorhanden)
+
+
+GrainPopUpButton
+GrainPopUpButtonCell
+
+
+GrainKnob
+	Scale (innen, außen)
+	Number display
+
+
+GrainSlider
+	Scale (innen, außen)
+
+GrainKnobSelector
+	Anzahl Stellungen
+	Bild Pro Stellung oder ein Hintergrundbild
+
+
+GrainPaginatorControl
+
+
+GrainProgressBar
+	Hours, Min, Sek
+
+
+GrainLevelCurveControl
+
+
+GrainColorWheel
+
+
+
+GrainApp
+	icons, global access
+
+
+GrainTimeDateControl
+
+
+
+
+
+tab
+	horizontal
+	vertical
+	highlightMode - title/line
+	textHighlightMode
+	backgroundHover, backgroundActive
+	scroll, wenn nicht genügend Platz vorhanden ist
+
+
+radioButton
+	eckig
+	rund
+	klein
+	groß
+
+stepper
+	horizontal
+	vertical
+	circles
+	eckig
+	rund
+
+popup
+
+levelIndicator
+pathControl
+
+
+
+rangeSider
+rangeKnob
+
+
+
+
+zoom in
+zoom out
+fit all
+fit selected
+click
+shift click
+select all
+
+
+
+SFZ Files
+
+
+
+
+CHIRP - Audio QR-Code
+
+
+
+Note Buffer
+	Memory Management for Notes and other fixed length structures
+
+
+Partials for Velocity/pitch
+	Automatische Berechnung der "Lücken"
+
+
+Visualisierung des Rendering Prozesses
+
+
+File Browser
+
+
+
+
+GrainAudioInstrument
+
+Karplus-Strong Algorithm
+
+GrainMem
+getClassName
+
+
+GrainMusicNote
+
+	ParameterSet, Index
+	ReleaseVelocity
+	Mute
+	ExpressionType			Default, Hammer On, Pull Off
+	Glissando
+
+
+Score Editor
+	Add Track
+	Add Segment
+	Move Track (vertically for sorting tracks)
+	Mute, Pan, Level, Transpose, Tune, Transform
+	Copy Segment
+	Edit Segment Properties
+
+
+GrainScoreSegment
+	Tastatureingabe
+	Position
+	Step
+	Notenlönge
+	
+
+BarRetiming
+	Swing, Shuffle
+	TimingCurve 0 - 1
+
+
+GrainAudioSegment
+
+mute
+
+volume
+transpose
+velocity
+velocityCurve
+
+note doubling, mit transpose, Zeitversatz velocity etc ....
+
+Damper Pedal?
+Sustain Pedal, Stufenlos
+
+Dynamic Curves
+Velocity
+Modifier
+
+Nested Segments
+
+
+Segment Alias
+
+
+************************ GrMusicSegementView
+
+Copy/Paste
+Transformations (Scale Time, Scale Freq, Scale Spatial Angle, Scale Spatial Distance, Rotate Spatial Angle, Flip Spatial Position, Reflect Spatial Position ...)
+Interpolations (Length, Spatial Position)
+Send to Layer #
+
+
+********************* Resources
+
+www.openairlib.net	- many impulse response files from different locations, reverbs etc...
+
+http://pcfarina.eng.unipr.it/Aurora_XP/index.htm - Impulse Responce Methods, Aurora Plugin
+
+http://www.dspguide.com - Gratis DSP Buch
+
+
+********************* Algorithms
+
+PadSynth
+PaulsStretch
+Karplus Strong
+Jaffe-Smith Algorithm
+Inharmonicity
+
+Synthesis:
+Wavetable
+Multiple Wavetable
+FM
+Subtractive
+Additive
+Sampling
+Waveshaping
+Granular
+Physical Modelling
+
+
+Immersive Sound
+
+Universal Bipolar Filter
+
+Digital waveguide synthesis
+
+Helmholtz Resonance
+
+
+Simulate magnetic tape saturation
+
+Simulation, Physics
+	Verlet Velocity ...
+
+
+CZ-101 and its Phase Distortion Synthesis
+
+SID sound chip commonly used in Commodore 64 computers
+
+
+Audio mu-Law, A-Law
+
+
+
+
+
+
+
+List of instruments
+	Perfectly harmonic
+		Bowed string instruments[8] (violin, cello, erhu, ...)
+		Brass instruments (trumpet, horn, trombone, ...)
+		Reed aerophones (oboe, clarinet, ...)
+	Nearly harmonic
+		Plucked string instruments[8] (guitar, harpsichord, harp...)
+
+	Approximately harmonic
+		Tuned percussion[8]
+
+	Not harmonic
+		Untuned percussion[8]
+
+	See also[edit]
+		Anharmonicity
+		Pseudo-octave
+		Subharmonic
+
+
+
+
+************* Literatur
+
+Audioprogrammierung: Klangsynthese, Bearbeitung, Sounddesign (Michael Steppat)
+
+A Physical Model of the Piano for Sound Synthesis (C. Otey, December 12, 2007)
+
+Evolutionary Computer Music (herausgegeben von Eduardo Reck Miranda, John Al Biles)
+
+Acoustical Impulse Response Functions of Music Performance Halls (Douglas Frey Victor Coelho, Rangaraj M. Rangayyan)
+
+Handbook of Engineering Acoustics (herausgegeben von Gerhard Müller, Michael Möser)
+
+Numerical Sound Synthesis: Finite Difference Schemes and Simulation in Musical Acoustics - Stefan Bilbao
+
+Analysis, Synthesis, and Perception of Musical Sounds - The Sound of Music - James W. Beauchamp
+
+
+************** IMPORTANT
+
+lock-free audio programming
+C++ atomic -> std::atomic_...
+atomic void ptr
+Garbage Collection
+
+RAII
+mutex/blocks/multi-threading
+C++ Lambda (from C++11)
+
+
+
+
+
+
+**************** Algorithms etc.
+
+https://rosettacode.org
+
+
+Catmull-Rom splines
+Hermite splines
+
+linkwitz-riley Filter (Cross over) - https://cycling74.com/2016/09/13/crossover-filter-design-video-tutorial/#.V-IaJ2Wtld1
+
+http://www.musicdsp.org/archive.php?classid=3
+
+
+
+http://www.ness-music.eu
+
+
+MIDI MPE (Multidimensional Polyphonic Expression)
+
+
+Deterministic / Stochastic
+
+Biquad filter / IIR / FIR
+
+Vladim Zavasishin "The Art of Virtual Analog Filter Design"
+
+Topology Preserving Transform
+
+
+RL circuit
+
+Resistor - Widerstand
+Inductor
+Capacitor
+
+
+
+
+interauralSampleDelay
+
+
+Support Audio Unit Plugins
+
+
+Auffällige Warnfarbe für (absolute) Sondersituationen
+
+
+
+-----------
+Implement:
+
+class GrGPS {
+	u8_t latitudeDegree;
+	u8_t latitudeMinutes;
+	u32_t latitudeMilliSeconds;	// seconds / 1000
+	u8_t longitudeDegree;
+	u8_t longitudeMinutes;
+	u32_t longitudeMilliSeconds;	// seconds / 1000
+};
+
+-----------
+
+
+References:
+
+Bezier Curves
+	https://pomax.github.io/bezierinfo/
+
+
+Script Editor
+	Multiline Text Editor with Syntax coloring, auto-completement etc ...
+	
+	
+
+https://www.creativefieldrecording.com/2014/03/19/the-quick-easy-way-to-create-impulse-responses/
+https://dvcs.w3.org/hg/audio/raw-file/tip/webaudio/convolution.html
+https://www.audioease.com/IR/VenuePages/Concertgebouw.html
+https://www.soundonsound.com/techniques/reaverb-part-1
+https://support.apple.com/en-gu/guide/logicpro-iru/dev0cea4ab78/mac
+
+https://www.programmingformusicians.com/pfmcpp/
+https://www.youtube.com/watch?v=Mo0Oco3Vimo
+https://www.musicdsp.org/en/latest/Filters/110-formant-filter.html
+
+Ideen, Themen
+Margin Ray algorithm
+Collatz Conjecture
+
+

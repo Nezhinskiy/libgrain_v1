@@ -1,0 +1,9 @@
+Loop Player
+    https://vimeo.com/53891959
+    "Erased regions on tape"
+    As software
+    As hardware effect/pedal - prototype with bela.io
+
+
+DSP, Filters, Reverb
+    http://gdsp.hf.ntnu.no/lessons/6/32/
